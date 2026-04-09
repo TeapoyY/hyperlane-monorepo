@@ -1,7 +1,6 @@
 import { type Logger } from 'pino';
 
 import type { ChainMap, ChainName, Token } from '@hyperlane-xyz/sdk';
-import { toWei } from '@hyperlane-xyz/utils';
 
 import type {
   IStrategy,
@@ -18,6 +17,7 @@ import {
   createStrategyRoute,
   getBridgeConfig,
 } from '../utils/bridgeUtils.js';
+import { normalizeConfiguredAmount } from '../utils/balanceUtils.js';
 
 export type Delta = { chain: ChainName; amount: bigint };
 
@@ -528,8 +528,9 @@ export abstract class BaseStrategy implements IStrategy {
             route.origin,
             route.destination,
           );
-          const minAmount = BigInt(
-            toWei(bridgeConfig.bridgeMinAcceptedAmount, token.decimals),
+          const minAmount = normalizeConfiguredAmount(
+            bridgeConfig.bridgeMinAcceptedAmount,
+            token,
           );
           if (route.amount < minAmount) {
             this.logger.info(

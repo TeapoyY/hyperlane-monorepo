@@ -26,7 +26,7 @@ export async function getFirstMonitorEvent(
     let settled = false;
 
     async function finalize(
-      cb: (v: any) => void, // eslint-disable-line @typescript-eslint/no-explicit-any -- accepts both resolve and reject
+      cb: (v: unknown) => void,
       value: unknown,
       timer: ReturnType<typeof setTimeout>,
     ) {
